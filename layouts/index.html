@@ -1,11 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>{{ .Site.Title }}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }}</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #e0e0e0;
+      --accent: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --card: #1e1e1e;
+        --text: #ececec;
+        --muted: #aaa;
+        --border: #333;
+        --accent: #7cacf8;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.25rem 0; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .project-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
-<h1>{{ .Site.Title }}</h1>
-<p>Site build active.</p>
+  <header>
+    <h1>{{ .Site.Title | default "CoyoteWorks" }}</h1>
+    <p class="subtitle">Active projects, synced from the Master Project Tracker.</p>
+  </header>
+
+  <main>
+    {{ with .Site.Data.projects }}
+      {{ range . }}
+        <article class="project-card">
+          <div class="project-header">
+            <h2>{{ .name }}</h2>
+            {{ with .status }}<span class="badge">{{ . }}</span>{{ end }}
+          </div>
+
+          {{ with .description }}
+            <p>{{ . }}</p>
+          {{ end }}
+
+          <div class="meta">
+            {{ with .starting_date }}
+              <span><strong>Started:</strong> {{ . }}</span>
+            {{ end }}
+            {{ $project := . }}
+            {{ with .deadline }}
+              <span><strong>Deadline:</strong> {{ . }}{{ with index $project "status_of_deadline" }} ({{ . }}){{ end }}</span>
+            {{ end }}
+            {{ $weeks := index . "time_to_complete_(weeks)" }}
+            {{ if and $weeks (ne $weeks "[PENDING]") }}
+              <span><strong>Est. Remaining:</strong> {{ $weeks }} wks</span>
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+    {{ else }}
+      <p>No active projects found in <code>data/projects.json</code>.</p>
+    {{ end }}
+  </main>
 </body>
 </html>

@@ -1,0 +1,492 @@
+[
+  {
+    "name": "FUNCTIONS",
+    "description": "Six-paper analytic philosophy series extending a 1996 Virginia Tech master's thesis on non-teleological definitions of function, formal causation, and metricized tolerance semantics over quantified lax logic. Includes the Function Theory Counterexamples ledger (such as the Higgs boson mass-giving case) and interlibrary loan quote-check logs.",
+    "status": "Working",
+    "starting_date": "2026-12-15",
+    "deadline": "2027-03-26",
+    "status_of_deadline": "Strict",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "13.0"
+  },
+  {
+    "name": "COYOTEWORKS",
+    "description": "Planning and publishing project for launching a Bruce Schneier-inspired systems-analysis blog using Hugo on GitHub. Includes structural planning, essay conversion workflows, and editorial drafts.",
+    "status": "Working",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "AI_DATA_CENTERS",
+    "description": "Policy and technical research project advancing The AI Data Center Ecological Stewardship, Electrical Viability, and Verifiable Security Act (v3.1/v3.3) and its progressive compute-tier companion note. Includes legislative outreach targeting federal lawmakers such as Representative Joe Courtney's office, alongside comparative analysis of parallel legislative and judicial actions.",
+    "status": "Working",
+    "starting_date": "2026-11-25",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "TICK-BORNE_DISEASES",
+    "description": "Legislative advocacy and policy project behind the Tick-Borne Disease Eradication and Immunological Defense Act white paper (v7.0). Following inclusion of tick-borne disease language in the FY2027 NDAA via Representative Joe Courtney's office, the project is being adapted for the 120th Congress and FY2028 NDAA cycle.",
+    "status": "Working",
+    "starting_date": "2026-11-25",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "KENNEDY_IMPEACHMENT",
+    "description": "Policy and research project tracking developments, data, and analysis around Robert F. Kennedy Jr. and related public health oversight, including standardized research ledgers on 2026 U.S. measles outbreak data and CDC response metrics. Organizes drafts, policy materials, and source references.",
+    "status": "Working",
+    "starting_date": "2026-12-02",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "IN_EXTREMIS_AI_MANAGEMENT",
+    "description": "Writing and AI project examining management, governance, and decision-making frameworks for AI systems operating under extreme or crisis conditions. Houses conceptual drafts, notes, and reference materials under 2_WRITING_AND_AI.",
+    "status": "Hold",
+    "starting_date": "2026-12-20",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "WICKED_PROBLEMS",
+    "description": "Blog and essay project analyzing \"wicked problems\"\u2014complex, interdependent social and policy challenges resistant to simple linear solutions. Houses drafts, notes, and conceptual framing materials.",
+    "status": "Working",
+    "starting_date": "2026-12-19",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "BEYOND_RULES",
+    "description": "Interdisciplinary manuscript project developing Beyond Rules: A Substrate-Independent Architecture of Salience, Consciousness, and Trust (v1.6). Integrates neuroscience, philosophy of mind, animal emotion research, and silicon salience architectures backed by an audited source ledger.",
+    "status": "Working",
+    "starting_date": "2026-12-15",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "DISTRIBUTED_AI_MODELS",
+    "description": "Architectural and licensing project developing \"Meeting Rocky,\" a biomimetic, substrate-independent developmental AI architecture modeled on human infant cognitive, neuromodulatory, and language development (Years 0\u20132). Includes LaTeX mathematical formalizations, stress-test specifications, and copyleft licensing consultations (AGPLv3, CC BY-SA, Apache 2.0) with attorney Heather Meeker.",
+    "status": "Working",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "OPTIMIZING_SATISFACTION",
+    "description": "Nonlinear household time-and-energy optimization model built in Python (scipy.optimize.minimize). Balances rotating full-time work shifts, commuting, household tasks, family time, exercise, and sleep recovery.",
+    "status": "Working",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "HOW_TO_BECOME_A_GEMINI_POWER_USER",
+    "description": "Practical guide project documenting power-user AI research workflows, custom skills, and Drive/Workspace automation with Gemini. Synthesizes lessons learned from building repeatable research ledgers, version control, and receipt-tracking pipelines.",
+    "status": "Working",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "ANTITRANS",
+    "description": "Policy and research folder under 1_POLICY_AND_RESEARCH tracking materials and analysis related to anti-transgender legislation and public policy issues. Serves as a workspace for organizing references, notes, and drafts on this topic.",
+    "status": "Hold",
+    "starting_date": "2026-12-06",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "OPEN_SCIENCE",
+    "description": "Data-driven policy project building an OpenAlex bulk Parquet and DuckDB pipeline alongside U.S. Senate Lobbying Disclosure Act (LDA) API scripts. Quantifies paywalled versus open-access scholarly publishing to design a university F&A incentive and secondary publishing right framework.",
+    "status": "Hold",
+    "starting_date": "2026-12-01",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "CONSPIRACY_THEORIES",
+    "description": "Research project under 1_POLICY_AND_RESEARCH examining conspiracy theories and related epistemic or policy dynamics. Collects source materials, notes, and analytical drafts.",
+    "status": "Hold",
+    "starting_date": "2026-12-02",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "GLOBAL_WARMING_ANOMALIES",
+    "description": "Research project under 1_POLICY_AND_RESEARCH investigating global warming anomalies and climate-related data patterns. Houses supporting documentation, references, and analytical work.",
+    "status": "Hold",
+    "starting_date": "2026-12-05",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "BASIC_LIVING_STIPEND",
+    "description": "Policy research project examining open-access literature on basic living stipends, AI-driven productivity sharing, and cross-cultural eldercare demographics. Supports the development of policy frameworks and reference datasets addressing economic security amid AI automation.",
+    "status": "Hold",
+    "starting_date": "2026-12-21",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "BASIC_LIVING_STIPEND",
+    "description": "AI-focused companion project exploring basic living stipends and AI-driven productivity sharing, complementing the policy folder under 1_POLICY_AND_RESEARCH. Organizes AI-related writing, modeling concepts, and technical notes on how automation reshapes income distribution.",
+    "status": "Hold",
+    "starting_date": "2026-12-21",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "HEURISTICS",
+    "description": "Gemini workflow and writing project studying cognitive biases and heuristics (drawing on Kahneman's Thinking, Fast and Slow) and mapping them onto LLMs and agentic AI behavior. Captures analytical notes, examples, and prompt/evaluation ideas.",
+    "status": "Hold",
+    "starting_date": "2026-12-19",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "EPISTEMOLOGY",
+    "description": "Independent analytic philosophy project focusing on naturalized epistemology, warrant, and proper function. Collects monograph notes, argument outlines, and working drafts.",
+    "status": "Hold",
+    "starting_date": "2026-12-15",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "AXIOLOGY",
+    "description": "Independent analytic philosophy project exploring value theory, moral philosophy, and axiology. Houses reading notes, interlibrary loan references, and conceptual drafts under PHILOSOPHY > PROJECTS.",
+    "status": "Hold",
+    "starting_date": "2026-12-15",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "CT_STATE_REP_TAMI_ZAWISTOWSKI",
+    "description": "Legislative tracking project using LegiScan bulk CSV/API pipelines (legiscan_test) to compile a voting record for Connecticut State Representative Tami Zawistowski (61st District). Supports local accountability research and tracks related 120th Congress election results.",
+    "status": "Hold",
+    "starting_date": "2026-11-25",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "LINUX_REFERENCE",
+    "description": "Technical reference repository supporting Debian 13 (\"Trixie\") GNOME/Wayland workstation and laptop administration. Collects documentation, configuration notes, and automation workflows for tools such as rclone, Tailscale, Termius, and RustDesk.",
+    "status": "Hold",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "PYTHON_REFERENCE",
+    "description": "Technical reference folder for Python 3 development, including SciPy nonlinear optimization, DuckDB, and data-pipeline scripting. Stores reusable code patterns, notes, and documentation across research and automation projects.",
+    "status": "Hold",
+    "starting_date": "2026-12-15",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "BEREA_TRANSLATION_&_WCF_\"CONTRADICTIONS\"",
+    "description": "Collaborative analytical text-comparison project with brother-in-law \"Zonker\" examining Berea translation materials alongside Westminster Confession of Faith (WCF) passages and apparent contradictions. Organizes shared comparisons, notes, and drafts.",
+    "status": "Hold",
+    "starting_date": "2026-12-18",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "FRUIT_FLIES",
+    "description": "Household maintenance project investigating non-toxic indoor fruit fly management techniques related to the home compost setup. Tracks practical methods, observations, and home-care notes.",
+    "status": "Hold",
+    "starting_date": "2026-12-09",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "LINUS_AND_FINLANDIA",
+    "description": "Writing and blog project exploring themes connected to Linus Torvalds, Finland, and open-source culture or history. Organizes research notes and essay drafts under BLOGS > PROJECTS.",
+    "status": "Hold",
+    "starting_date": "2026-12-16",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "COGNITIVE_IMPACT_OF_AI",
+    "description": "New AI research and writing project examining the cognitive impact of AI.",
+    "status": "Working",
+    "starting_date": "2026-12-25",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "2026-12-25",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  },
+  {
+    "name": "",
+    "description": "",
+    "status": "",
+    "starting_date": "",
+    "deadline": "",
+    "status_of_deadline": "",
+    "today's_date": "",
+    "time_to_complete_(weeks)": "[PENDING]"
+  }
+]
