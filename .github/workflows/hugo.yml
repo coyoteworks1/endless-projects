@@ -1,9 +1,11 @@
-name: Deploy Hugo to GitHub Pages
+name: Deploy Hugo site to GitHub Pages
 
 on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "0 12 * * *" # Daily at 12:00 UTC to pick up tracker edits
   workflow_dispatch:
 
 permissions:
@@ -12,70 +14,58 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: "pages"
   cancel-in-progress: false
 
-env:
-  CUSTOM_DOMAIN: coyoteworks.org
-  HUGO_VERSION: "0.140.0"
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (SHA-256)
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init --object-format=sha256 -q
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --depth=1 origin "${GITHUB_REF_NAME:-main}"
-          git checkout -B "${GITHUB_REF_NAME:-main}" FETCH_HEAD
-          git remote remove origin
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Sync public projects from tracker
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_TRACKER_CSV_URL: ${{ secrets.PROJECT_TRACKER_CSV_URL }}
+        run: |
+          python3 sync_projects.py
+          test -s data/projects.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open("data/projects.json", encoding="utf-8"))
+          assert isinstance(data, list) and len(data) > 0, "data/projects.json is empty"
+          forbidden = {"path", "stakeholders", "current_status", "private", "private_"}
+          for row in data:
+              leaked = forbidden & set(row.keys())
+              assert not leaked, f"Leaked private keys in data/projects.json: {leaked}"
+          print(f"Verified {len(data)} public project entries.")
+          PY
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: ${{ env.HUGO_VERSION }}
+          hugo-version: "0.140.0"
           extended: true
 
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build site with Hugo
-        run: |
-          hugo --gc --minify \
-            --baseURL "https://${{ env.CUSTOM_DOMAIN }}/"
+      - name: Build with Hugo
+        env:
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+        run: hugo --gc --minify
 
-      - name: Ensure CNAME exists in public
-        run: |
-          set -e
-          if [ -f static/CNAME ]; then
-            CNAME_VAL=$(tr -d '[:space:]' < static/CNAME)
-            if [ "$CNAME_VAL" != "${{ env.CUSTOM_DOMAIN }}" ]; then
-              echo "::error::static/CNAME ($CNAME_VAL) does not match CUSTOM_DOMAIN (${{ env.CUSTOM_DOMAIN }})"
-              exit 1
-            fi
-          elif [ ! -f public/CNAME ]; then
-            printf '%s\n' "${{ env.CUSTOM_DOMAIN }}" > public/CNAME
-          fi
-
-      - name: Custom domain sanity check
-        run: |
-          set -e
-          if [ ! -f public/index.html ]; then
-            echo "::error::public/index.html not generated; add Hugo content or a theme"
-            exit 1
-          fi
-          if [ ! -s public/CNAME ]; then
-            echo "::error::public/CNAME missing or empty"
-            exit 1
-          fi
-
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
@@ -84,8 +74,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     needs: build
+    runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
