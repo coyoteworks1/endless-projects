@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>{{ .Title }}</h1>
+      {{ with .Date }}<p><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time></p>{{ end }}
+      {{ .Content }}
+      {{ with .Params.pdf_url }}
+        <p><a href="{{ . }}">Download scrubbed PDF</a></p>
+      {{ end }}
+    </article>
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>
+

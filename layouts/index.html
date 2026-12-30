@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="/css/style.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Site.Title }}</title>
@@ -86,36 +87,49 @@
   </header>
 
   <main>
-    {{ with .Site.Data.projects }}
-      {{ range . }}
-        <article class="project-card">
-          <div class="project-header">
-            <h2>{{ .name }}</h2>
-            {{ with .status }}<span class="badge">{{ . }}</span>{{ end }}
-          </div>
+	<article class="home">
+		<header>
+		<h1>{{ .Title }}</h1>
+			{{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+		</header>
 
-          {{ with .description }}
-            <p>{{ . }}</p>
-          {{ end }}
+		<section aria-labelledby="public-projects">
+			<h2 id="public-projects">Active Public Trackers</h2>
+			{{ with site.Data.projects }}
+			<ul>
+				{{ range . }}
+				{{ if .name }}
+					<li>
+					<strong>{{ .name }}</strong>
+					{{ with .status }} — <span>{{ . }}</span>{{ end }}
+					{{ with .description }}<p>{{ . }}</p>{{ end }}
+					<small>
+						{{ with .starting_date }}Started: {{ . }}{{ end }}
+						{{ with .deadline }} · Deadline: {{ . }}{{ end }}
+						{{ with .archived_ }} · Archived: {{ . }}{{ end }}
+					</small>
+					</li>
+				{{ end }}
+				{{ end }}
+			</ul>
+			{{ else }}
+			<p>No public project entries synced yet.</p>
+			{{ end }}
+		</section>
 
-          <div class="meta">
-            {{ with .starting_date }}
-              <span><strong>Started:</strong> {{ . }}</span>
-            {{ end }}
-            {{ $project := . }}
-            {{ with .deadline }}
-              <span><strong>Deadline:</strong> {{ . }}{{ with index $project "status_of_deadline" }} ({{ . }}){{ end }}</span>
-            {{ end }}
-            {{ $weeks := index . "time_to_complete_(weeks)" }}
-            {{ if and $weeks (ne $weeks "[PENDING]") }}
-              <span><strong>Est. Remaining:</strong> {{ $weeks }} wks</span>
-            {{ end }}
-          </div>
-        </article>
-      {{ end }}
-    {{ else }}
-      <p>No active projects found in <code>data/projects.json</code>.</p>
-    {{ end }}
+		<section aria-labelledby="recent-posts">
+			<h2 id="recent-posts">Recent Notes</h2>
+			<ul>
+			{{ range first 10 (where site.RegularPages "Section" "posts") }}
+				<li>
+				<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+				{{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}"> ({{ .Format "2006-01-02" }})</time>{{ end }}
+				</li>
+			{{ end }}
+			</ul>
+		</section>
+	</article>
   </main>
+  {{ partial "footer.html" . }}
 </body>
 </html>
