@@ -34,11 +34,6 @@ jobs:
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git fetch --depth=1 origin main
           git checkout -B main FETCH_HEAD
-        with:
-          ref: main
-          fetch-depth: 0
-          submodules: false
-          persist-credentials: false
 
       - name: Setup Python
         uses: actions/setup-python@v5
