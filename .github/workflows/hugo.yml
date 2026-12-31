@@ -25,8 +25,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout (SHA-256)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .git
+          git init --object-format=sha256 -b main
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
         with:
           ref: main
           fetch-depth: 0
