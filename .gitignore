@@ -2,3 +2,6 @@ public/
 resources/_gen/
 .hugo_build.lock
 .env
+
+# Local identity / schema specs (keep out of public commits & Pages builds)
+docs/identity/
