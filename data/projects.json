@@ -1,34 +1,34 @@
 [
   {
     "name": "TICK-BORNE_DISEASES",
-    "description": "Legislative advocacy and policy project behind the Tick-Borne Disease Eradication and Immunological Defense Act white paper (v7.0). Following inclusion of tick-borne disease language in the FY2027 NDAA via Representative Joe Courtney's office, the project is being adapted for the 120th Congress and FY2028 NDAA cycle.",
+    "description": "Developed by CoyoteWorks, the Tick-Borne Disease Eradication and Immunological Defense Act addresses a classic wicked problem: eradicating the pathogen behind Lyme disease while mitigating Alpha-gal syndrome. Building on an earlier version of the project's white paper (now on v7.4), CoyoteWorks secured initial language in the FY2027 National Defense Authorization Act (NDAA). As Congress works toward final passage of the FY2027 NDAA, the initiative is simultaneously being adapted for the 120th Congress and the FY2028 NDAA cycle. Download white paper v7.4 to read the full policy framework and track the project's legislative progress.",
     "status": "Working",
     "starting_date": "2026-11-25",
     "deadline": "",
     "status_of_deadline": "",
-    "today_s_date": "2026-12-30",
+    "today_s_date": "2027-01-02",
     "time_to_complete_weeks": "[PENDING]",
     "archived": "NO"
   },
   {
     "name": "AI_DATA_CENTERS",
-    "description": "Policy and technical research project advancing The AI Data Center Ecological Stewardship, Electrical Viability, and Verifiable Security Act (v3.1/v3.3) and its progressive compute-tier companion note. Includes legislative outreach targeting federal lawmakers such as Representative Joe Courtney's office, alongside comparative analysis of parallel legislative and judicial actions.",
+    "description": "Developed by CoyoteWorks, the AI Data Center Ecological Stewardship, Electrical Viability, and Verifiable Security Act tackles the wicked problem of scaling large-scale AI infrastructure without overwhelming electrical grids or local ecosystems. Grounded in white paper v3.3, the proposal establishes annual federal permitting, zero-knowledge cryptographic telemetry, and progressive compute allocation to pair rapid innovation with verifiable public accountability. Download white paper v3.3 to explore the full legislative framework and technical specifications.",
     "status": "Working",
     "starting_date": "2026-11-25",
     "deadline": "",
     "status_of_deadline": "",
-    "today_s_date": "2026-12-30",
+    "today_s_date": "2027-01-02",
     "time_to_complete_weeks": "[PENDING]",
     "archived": "NO"
   },
   {
     "name": "IN_EXTREMIS_AI_MANAGEMENT",
-    "description": "Writing and AI project examining management, governance, and decision-making frameworks for AI systems operating under extreme or crisis conditions. Houses conceptual drafts, notes, and reference materials under 2_WRITING_AND_AI.",
+    "description": "Developed by CoyoteWorks, the In Extremis AI Management policy proposal tackles the wicked problem of maintaining rapid containment and accountability when autonomous AI systems behave unpredictably in critical settings. Grounded in white paper v1.0, the framework establishes mandatory AI \"flight-recorder\" style audit logs and linear control mechanisms to give lawmakers verifiable, emergency-ready oversight.",
     "status": "Working",
     "starting_date": "2026-12-20",
     "deadline": "",
     "status_of_deadline": "",
-    "today_s_date": "2026-12-30",
+    "today_s_date": "2027-01-02",
     "time_to_complete_weeks": "[PENDING]",
     "archived": "NO"
   }
