@@ -4,87 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Site.Title }}</title>
-  {{- with .Site.Params.description -}}
-    <meta name="description" content="{{ . }}">
-  {{- end -}}
-  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "index.xml" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "/index.xml" | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
 </head>
 <body class="page-home">
-  {{ partial "header.html" . }}
-
-  <main id="main" class="container site-main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading" class="hero-title">
-        {{ .Site.Params.heroTitle | default "Independent systems research turning wicked problems into actionable federal policy." }}
-      </h1>
-      <p class="hero-lead">
-        {{ .Site.Params.heroLead | default "CoyoteWorks publishes versioned legislative white papers, reproducible data ledgers, and public-interest engineering notes." }}
-      </p>
-    </section>
-
-    <section class="projects-section" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <h2 id="projects-heading" class="section-title">Active &amp; Synced Projects</h2>
-        <a class="section-link" href="{{ "pdfs/" | relURL }}">White papers</a>
+  <main id="main" class="container home-shell">
+    <header class="home-brand-header">
+      <div class="brand-lockup">
+        <span class="brand-title-cursive">Coyoteworks</span>
+         <img
+           src="{{ "/images/coyoteworks-moon.jpeg" | relURL }}"
+           alt="Coyoteworks"
+           class="brand-emblem"
+           width="120"
+           height="120"
+         >
       </div>
-
-      {{- $projects := site.Data.projects -}}
-      {{- if $projects -}}
-        <div class="project-list">
-          {{- range $projects -}}
-            {{- $isPrivate := eq (lower (printf "%v" (.private | default false))) "true" -}}
-            {{- if not $isPrivate -}}
-              <article class="project-card">
-                <div class="project-card-header">
-                  <h3 class="project-title">
-                    {{- with .url -}}
-                      <a href="{{ . | relURL }}">{{ $.title | default $.name | default "Untitled Project" }}</a>
-                    {{- else -}}
-                      {{ .title | default .name | default "Untitled Project" }}
-                    {{- end -}}
-                  </h3>
-                  {{- with .status -}}
-                    <span class="status-badge">{{ . }}</span>
-                  {{- end -}}
-                </div>
-                  {{- with (.summary | default .description | default .Description) -}}
-                    <p class="project-summary">{{ . }}</p>
-                  {{- end -}}
-                <div class="project-meta">
-                  {{- with .version -}}<span>{{ . }}</span>{{- end -}}
-                  {{- with .cycle -}}<span>{{ . }}</span>{{- end -}}
-                  {{- with .updated -}}<span>Updated {{ . }}</span>{{- end -}}
-                </div>
-              </article>
-            {{- end -}}
-          {{- end -}}
-        </div>
-      {{- else -}}
-        <div class="project-list">
-          {{- range first 6 (where .Site.RegularPages "Type" "in" (slice "posts" "projects")) -}}
-            <article class="project-card">
-              <div class="project-card-header">
-                <h3 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                {{- with .Params.status -}}<span class="status-badge">{{ . }}</span>{{- end -}}
-              </div>
-              {{- with .Summary -}}<p class="project-summary">{{ . | plainify }}</p>{{- end -}}
-              <div class="project-meta">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-              </div>
-            </article>
-          {{- end -}}
-        </div>
-      {{- end -}}
-    </section>
-
-    {{- with .Content -}}
-      <section class="prose home-prose">
-        {{ . }}
-      </section>
-    {{- end -}}
+      <p class="home-subtitle">Working together to solve Wicked problems</p>
+      <nav class="home-nav" aria-label="Primary">
+        <ul class="home-nav-list">
+          {{ range site.Menus.main }}
+          <li class="nav-item{{ with .Params.class }} {{ . }}{{ end }}">
+            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+          </li>
+          {{ end }}
+        </ul>
+      </nav>
+    </header>
   </main>
-
   {{ partial "footer.html" . }}
 </body>
 </html>

@@ -1,21 +1,15 @@
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand-block">
-      <a class="site-brand" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
-      {{- with .Site.Params.tagline -}}
-        <p class="site-tagline">{{ . }}</p>
-      {{- end -}}
+      <span class="site-brand">CoyoteWorks</span>
     </div>
     <nav class="site-nav" aria-label="Primary">
       <ul class="nav-list">
-        {{- range .Site.Menus.main -}}
-          {{- $isRSS := eq .Identifier "rss" -}}
-          {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq $.RelPermalink (.URL | relURL)) -}}
-          <li class="nav-item{{ if $isRSS }} nav-item-rss{{ end }}">
-            <a href="{{ .URL | relURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
-          </li>
-        {{- end -}}
+        {{ range site.Menus.main }}
+        <li class="nav-item{{ with .Params.class }} {{ . }}{{ end }}">
+          <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        </li>
+        {{ end }}
       </ul>
     </nav>
   </div>
-</header>

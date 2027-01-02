@@ -1,22 +1,27 @@
-baseURL = 'https://coyoteworks.org/'
-languageCode = 'en-us'
-title = 'Coyote Works'
-
-[outputs]
-  home = ['HTML', 'RSS']
-  section = ['HTML', 'RSS']
-  page = ['HTML']
-
 [menus]
   [[menus.main]]
-    name = 'Home'
-    pageRef = '/'
+    name = "Home"
+    url = "/"
+    weight = 5
+
+  [[menus.main]]
+    name = "Projects"
+    url = "/projects/"
     weight = 10
+
   [[menus.main]]
-    name = 'Posts'
-    pageRef = '/posts'
+    name = "Posts"
+    url = "/posts/"
     weight = 20
+
   [[menus.main]]
-    name = 'RSS'
-    url = '/index.xml'
+    name = "About"
+    url = "/about/"
     weight = 30
+
+  [[menus.main]]
+    name = "RSS"
+    url = "/index.xml"
+    weight = 40
+    [menus.main.params]
+      class = "nav-item-rss"

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} &middot; {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
+</head>
+<body class="page-list">
+  {{ partial "header.html" . }}
+  <main id="main" class="container site-main">
+    <header class="entry-header">
+      <h1 class="entry-title">{{ .Title }}</h1>
+    </header>
+    <div class="prose entry-body">
+      {{ .Content }}
+    </div>
+    <div class="project-list">
+      {{ range site.Data.projects }}
+      <article class="project-card">
+        <div class="project-card-header">
+          <h2 class="project-title">{{ .name | default .title }}</h2>
+          {{ with .status }}<span class="status-badge">{{ . }}</span>{{ end }}
+        </div>
+        {{ with .summary }}<p class="project-summary">{{ . }}</p>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

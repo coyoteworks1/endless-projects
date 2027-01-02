@@ -1,5 +1,5 @@
 ---
-title: "White Papers"
+title: "Posts"
 ---
 
 Versioned, metadata-scrubbed PDF releases from CoyoteWorks.
