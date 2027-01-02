@@ -1,135 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
 <head>
-  <link rel="stylesheet" href="/css/style.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Site.Title }}</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #fafafa;
-      --card: #ffffff;
-      --text: #1a1a1a;
-      --muted: #555;
-      --border: #e0e0e0;
-      --accent: #0b57d0;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --card: #1e1e1e;
-        --text: #ececec;
-        --muted: #aaa;
-        --border: #333;
-        --accent: #7cacf8;
-      }
-    }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem;
-    }
-    header {
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    }
-    h1 { margin: 0 0 0.25rem 0; }
-    .subtitle { color: var(--muted); margin: 0; }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .project-header h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--accent);
-    }
-    .badge {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+  {{- with .Site.Params.description -}}
+    <meta name="description" content="{{ . }}">
+  {{- end -}}
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "index.xml" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 </head>
-<body>
-  <header>
-    <h1>{{ .Site.Title | default "CoyoteWorks" }}</h1>
-    <p class="subtitle">Active projects, synced from the Master Project Tracker.</p>
-  </header>
+<body class="page-home">
+  {{ partial "header.html" . }}
 
-  <main>
-	<article class="home">
-		<header>
-		<h1>{{ .Title }}</h1>
-			{{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
-		</header>
+  <main id="main" class="container site-main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-title">
+        {{ .Site.Params.heroTitle | default "Independent systems research turning wicked problems into actionable federal policy." }}
+      </h1>
+      <p class="hero-lead">
+        {{ .Site.Params.heroLead | default "CoyoteWorks publishes versioned legislative white papers, reproducible data ledgers, and public-interest engineering notes." }}
+      </p>
+    </section>
 
-		<section aria-labelledby="public-projects">
-			<h2 id="public-projects">Active Public Trackers</h2>
-			{{ with site.Data.projects }}
-			<ul>
-				{{ range . }}
-				{{ if .name }}
-					<li>
-					<strong>{{ .name }}</strong>
-					{{ with .status }} — <span>{{ . }}</span>{{ end }}
-					{{ with .description }}<p>{{ . }}</p>{{ end }}
-					<small>
-						{{ with .starting_date }}Started: {{ . }}{{ end }}
-						{{ with .deadline }} · Deadline: {{ . }}{{ end }}
-						{{ with .archived_ }} · Archived: {{ . }}{{ end }}
-					</small>
-					</li>
-				{{ end }}
-				{{ end }}
-			</ul>
-			{{ else }}
-			<p>No public project entries synced yet.</p>
-			{{ end }}
-		</section>
+    <section class="projects-section" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading" class="section-title">Active &amp; Synced Projects</h2>
+        <a class="section-link" href="{{ "pdfs/" | relURL }}">White papers</a>
+      </div>
 
-		<section aria-labelledby="recent-posts">
-			<h2 id="recent-posts">Recent Notes</h2>
-			<ul>
-			{{ range first 10 (where site.RegularPages "Section" "posts") }}
-				<li>
-				<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-				{{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}"> ({{ .Format "2006-01-02" }})</time>{{ end }}
-				</li>
-			{{ end }}
-			</ul>
-		</section>
-	</article>
+      {{- $projects := site.Data.projects -}}
+      {{- if $projects -}}
+        <div class="project-list">
+          {{- range $projects -}}
+            {{- $isPrivate := eq (lower (printf "%v" (.private | default false))) "true" -}}
+            {{- if not $isPrivate -}}
+              <article class="project-card">
+                <div class="project-card-header">
+                  <h3 class="project-title">
+                    {{- with .url -}}
+                      <a href="{{ . | relURL }}">{{ $.title | default $.name | default "Untitled Project" }}</a>
+                    {{- else -}}
+                      {{ .title | default .name | default "Untitled Project" }}
+                    {{- end -}}
+                  </h3>
+                  {{- with .status -}}
+                    <span class="status-badge">{{ . }}</span>
+                  {{- end -}}
+                </div>
+                  {{- with (.summary | default .description | default .Description) -}}
+                    <p class="project-summary">{{ . }}</p>
+                  {{- end -}}
+                <div class="project-meta">
+                  {{- with .version -}}<span>{{ . }}</span>{{- end -}}
+                  {{- with .cycle -}}<span>{{ . }}</span>{{- end -}}
+                  {{- with .updated -}}<span>Updated {{ . }}</span>{{- end -}}
+                </div>
+              </article>
+            {{- end -}}
+          {{- end -}}
+        </div>
+      {{- else -}}
+        <div class="project-list">
+          {{- range first 6 (where .Site.RegularPages "Type" "in" (slice "posts" "projects")) -}}
+            <article class="project-card">
+              <div class="project-card-header">
+                <h3 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{- with .Params.status -}}<span class="status-badge">{{ . }}</span>{{- end -}}
+              </div>
+              {{- with .Summary -}}<p class="project-summary">{{ . | plainify }}</p>{{- end -}}
+              <div class="project-meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+              </div>
+            </article>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </section>
+
+    {{- with .Content -}}
+      <section class="prose home-prose">
+        {{ . }}
+      </section>
+    {{- end -}}
   </main>
+
   {{ partial "footer.html" . }}
 </body>
 </html>

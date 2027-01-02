@@ -1,21 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
 <head>
   <meta charset="utf-8">
-  <title>{{ .Title }} | {{ site.Title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} &middot; {{ .Site.Title }}</title>
+  {{- with (.Description | default .Summary) -}}
+    <meta name="description" content="{{ . | plainify }}">
+  {{- end -}}
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "index.xml" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 </head>
-<body>
-  <main>
-    <article>
-      <h1>{{ .Title }}</h1>
-      {{ with .Date }}<p><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time></p>{{ end }}
-      {{ .Content }}
-      {{ with .Params.pdf_url }}
-        <p><a href="{{ . }}">Download scrubbed PDF</a></p>
-      {{ end }}
+<body class="page-single">
+  {{ partial "header.html" . }}
+
+  <main id="main" class="container site-main">
+    <article class="entry">
+      <header class="entry-header">
+        <div class="entry-meta">
+          {{- if not .Date.IsZero -}}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{- end -}}
+          {{- with .Params.version -}}
+            <span class="status-badge">{{ . }}</span>
+          {{- end -}}
+        </div>
+        <h1 class="entry-title">{{ .Title }}</h1>
+      </header>
+
+      <div class="prose entry-body">
+        {{ .Content }}
+      </div>
     </article>
   </main>
+
   {{ partial "footer.html" . }}
 </body>
 </html>
-
